@@ -1,0 +1,6 @@
+@Teater.Api_HostAddress = http://localhost:5104
+
+GET {{Teater.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
