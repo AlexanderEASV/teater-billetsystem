@@ -11,4 +11,7 @@ public class BestiltPlads
     public Opforelse? Opforelse { get; set; }    
     public int PladsId { get; set; }
     public Plads? Plads { get; set; }
+    
+    public bool ErBarn { get; set; }
+    
 }
