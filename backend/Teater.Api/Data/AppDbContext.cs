@@ -20,5 +20,15 @@ public class AppDbContext : DbContext
         modelBuilder.Entity<BestiltPlads>()
             .HasIndex(bp => new { bp.OpforelseId, bp.PladsId })
             .IsUnique();
+
+        modelBuilder.Entity<BestiltPlads>()
+            .HasOne(bp => bp.Opforelse)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
+        
+        modelBuilder.Entity<BestiltPlads>()
+            .HasOne(bp => bp.Plads)
+            .WithMany()
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }
