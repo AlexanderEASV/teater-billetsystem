@@ -1,11 +1,13 @@
 using Microsoft.EntityFrameworkCore;
 using Teater.Api.Data;
+using Teater.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
+builder.Services.AddScoped<ForestillingService>();  
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 

@@ -1,0 +1,46 @@
+using Microsoft.EntityFrameworkCore;
+using Teater.Api.Data;
+using Teater.Api.Dtos;
+
+namespace Teater.Api.Services; 
+
+public class ForestillingService
+{
+    private readonly AppDbContext _db;
+
+    public ForestillingService(AppDbContext db)
+    {
+        _db = db;
+    }
+    
+    public List<ForestillingDto> HentAlle()
+    {
+        var forestillinger = _db.Forestillinger
+            .Include(f => f.Sal)
+            .Where(f => f.SalgAabent)
+            .ToList();
+
+        var resultat = new List<ForestillingDto>();
+
+        foreach (var f in forestillinger)
+        {
+            var datoer = _db.Opforelser
+                .Where(o => o.ForestillingId == f.Id)
+                .OrderBy(o => o.Tidspunkt)
+                .Select(o => o.Tidspunkt)
+                .ToList();
+
+            resultat.Add(new ForestillingDto
+            {
+                Id = f.Id,
+                Titel = f.Titel,
+                Beskrivelse = f.Beskrivelse,
+                SalNavn = f.Sal!.Navn,
+                Datoer = datoer,
+                HarLedigeBilletter = true
+            });
+        }
+
+        return resultat;
+    }
+}
