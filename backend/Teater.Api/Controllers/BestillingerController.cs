@@ -9,7 +9,7 @@ namespace Teater.Api.Controllers;
 public class BestillingerController : ControllerBase
 {
     private readonly BestillingService _service;
-    
+
     public BestillingerController(BestillingService service)
     {
         _service = service;
@@ -49,4 +49,29 @@ public class BestillingerController : ControllerBase
         if (svar.Status == "Udloebet") return StatusCode(410, svar);
         return Ok(svar);
     }
-}
+
+    [HttpGet("{id}")]
+
+        public IActionResult HentBestilling(int id)
+        {
+            var bestilling = _service.HentBestilling(id);
+
+            if (bestilling == null)
+            {
+                return NotFound();
+            }
+
+            return Ok(bestilling);
+        }
+
+        [HttpPut("{id}/godkend")]
+        public IActionResult Godkend(int id, GodkendDto dto)
+        {
+            var status = _service.Godkend(id, dto);
+
+            if (status == "IkkeFundet") return NotFound();
+            if (status == "Udloebet") return StatusCode(410, status);
+            if (status == "IngenPladser") return BadRequest("Der er ingen pladser i bestillingen");
+            return Ok(_service.HentBestilling(id));
+        }
+    }
