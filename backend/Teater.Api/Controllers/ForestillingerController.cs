@@ -16,9 +16,14 @@ public class ForestillingerController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult HentAlle()
-    {
+    public IActionResult HentAlle()    {
         var forestillinger = _service.HentAlle();
         return Ok(forestillinger);
     }
+    [HttpGet("{id}/opforelser")]
+        public IActionResult HentOpforelser(int id)
+        {
+            var opforelser = _service.HentOpforelser(id);
+            return Ok(opforelser);
+        }
 }

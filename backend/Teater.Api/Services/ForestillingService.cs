@@ -43,4 +43,17 @@ public class ForestillingService
 
         return resultat;
     }
+    
+    public List<OpforelseDto> HentOpforelser(int forestillingId)
+    {
+        return _db.Opforelser
+            .Where(o => o.ForestillingId == forestillingId)
+            .OrderBy(o => o.Tidspunkt)
+            .Select(o => new OpforelseDto
+            {
+                Id = o.Id,
+                Tidspunkt = o.Tidspunkt
+            })
+            .ToList();
+    }
 }
