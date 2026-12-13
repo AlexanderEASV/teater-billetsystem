@@ -226,4 +226,28 @@ public class BestillingService
 
         return nummer;
     }
+
+    public string Annuller(int bestillingId)
+    {
+        var bestilling = _db.Bestillinger.FirstOrDefault(b => b.Id == bestillingId);
+        if (bestilling == null)
+        {
+            return "IkkeFundet";
+        }
+
+        if (bestilling.Status != "Reserveret")
+        {
+            return "KanIkkeAnnulleres";
+        }
+
+        var bestiltePladser = _db.Bestillingspladser
+            .Where(bp => bp.BestillingId == bestillingId)
+            .ToList();
+
+        _db.Bestillingspladser.RemoveRange(bestiltePladser);
+        bestilling.Status = "Annulleret";
+
+        _db.SaveChanges();
+        return "OK";
+    }
 }

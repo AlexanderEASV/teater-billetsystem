@@ -37,8 +37,10 @@ Content-Type: application/json
 ### 7. Næste klik: R6 plads 2 (id 92) til bestilling 2
 POST {{base}}/api/bestillinger/2/pladser/92
 
+
 ### 8. Opsummering før godkendelse
 GET {{base}}/api/bestillinger/2
+
 
 ### 9. Godkend med forkert telefon, skal give 400
 PUT {{base}}/api/bestillinger/2/godkend
@@ -46,14 +48,39 @@ Content-Type: application/json
 
 { "navn": "Test Kunde", "telefon": "123", "boernePladsIder": [] }
 
+
 ### 10. Godkend rigtigt, plads 92 er et barn
 PUT {{base}}/api/bestillinger/2/godkend
 Content-Type: application/json
 
 { "navn": "Test Kunde", "telefon": "12345678", "boernePladsIder": [92] }
 
+
 ### 11. Gammel bestilling 1 (udløbet kl. 20.21), skal give 410
 PUT {{base}}/api/bestillinger/1/godkend
 Content-Type: application/json
 
 { "navn": "Test Kunde", "telefon": "12345678", "boernePladsIder": [] }
+
+
+### 12. Ny reservation: R6 plads 3 (id 93) 
+POST {{base}}/api/bestillinger
+Content-Type: application/json
+
+{ "opforelseId": 1, "pladsId": 93 }
+
+
+### 13. Annuller bestillingen fra test 12
+PUT {{base}}/api/bestillinger/3/annuller
+
+
+### 14. samme plads igen, skal virke MED DET SAMME
+POST {{base}}/api/bestillinger
+Content-Type: application/json
+
+{ "opforelseId": 1, "pladsId": 93 }
+
+
+
+### 15. Annuller den godkendte bestilling 2, skal give 400
+PUT {{base}}/api/bestillinger/2/annuller

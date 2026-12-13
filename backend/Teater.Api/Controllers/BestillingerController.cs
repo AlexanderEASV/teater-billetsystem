@@ -74,4 +74,16 @@ public class BestillingerController : ControllerBase
             if (status == "IngenPladser") return BadRequest("Der er ingen pladser i bestillingen");
             return Ok(_service.HentBestilling(id));
         }
-    }
+    
+        [HttpPut("{id}/annuller")]
+        public IActionResult Annuller(int id)
+        {
+            var status = _service.Annuller(id);
+
+            if (status == "IkkeFundet") return NotFound();
+            if (status == "KanIkkeAnnulleres") return BadRequest("Bestillingen kan ikke annulleres");
+
+            return Ok();
+        }
+}
+
