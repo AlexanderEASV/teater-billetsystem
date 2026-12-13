@@ -9,6 +9,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<ForestillingService>();  
 builder.Services.AddScoped<PladskortService>();
+builder.Services.AddScoped<BestillingService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 

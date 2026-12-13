@@ -1,6 +1,24 @@
-@Teater.Api_HostAddress = http://localhost:5104
+@base = http://localhost:5104
 
-GET {{Teater.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+###    1. Første klik; reserver Hamlet 17/12, parkeret R5 Plads 9 (id 81)
+POST {{base}}/api/Bestillinger
+Content-Type: application/json
 
-###
+{ "opforelseId": 1, "pladsId": 81 }
+  
+###    2. Sammme plads igen, skal give 409 Conflict
+POST {{base}}/api/Bestillinger
+Content-Type: application/json
+
+{ "opforelseId": 1, "pladsId": 81 }
+
+
+###    3. Næste klik: tilføj R5 plads 10 (id 82) til bestilling 1
+POST {{base}}/api/bestillinger/1/pladser/82
+
+###    4. Pladskortet: plads 81 & 82 skal være optaget
+GET {{base}}/api/opforelser/1/pladser
+
+###    5. Fortryd plads 82
+DELETE {{base}}/api/bestillinger/1/pladser/82
+
