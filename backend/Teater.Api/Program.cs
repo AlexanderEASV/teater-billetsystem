@@ -8,6 +8,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
 builder.Services.AddScoped<ForestillingService>();  
+builder.Services.AddScoped<PladskortService>();
 builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
