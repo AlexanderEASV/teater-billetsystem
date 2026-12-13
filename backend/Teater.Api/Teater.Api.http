@@ -107,3 +107,13 @@ PUT {{base}}/api/forestillinger/1/salg/true
 
 ### 20. Forestilling der ikke findes, skal give 404
 PUT {{base}}/api/forestillinger/99/salg/false
+
+
+### 21. CORS: Angular på 4200 må gerne spørge
+GET {{base}}/api/forestillinger
+Origin: http://localhost:4200
+
+
+### 22. CORS: en fremmed hjemmeside får ikke lov
+GET {{base}}/api/forestillinger
+Origin: http://fremmed-side.dk
