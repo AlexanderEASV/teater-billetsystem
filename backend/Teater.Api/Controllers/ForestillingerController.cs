@@ -26,4 +26,13 @@ public class ForestillingerController : ControllerBase
             var opforelser = _service.HentOpforelser(id);
             return Ok(opforelser);
         }
+
+    [HttpPut("{id}/salg/{aaben}")]    public IActionResult SaetSalg(int id, bool aaben)    {
+        var fundet = _service.SaetSalg(id, aaben);
+        if (!fundet)
+        {
+            return NotFound();
+        }
+        return Ok();
+    }
 }

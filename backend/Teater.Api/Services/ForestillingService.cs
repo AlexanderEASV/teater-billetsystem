@@ -2,7 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using Teater.Api.Data;
 using Teater.Api.Dtos;
 
-namespace Teater.Api.Services; 
+namespace Teater.Api.Services;
 
 public class ForestillingService
 {
@@ -12,7 +12,7 @@ public class ForestillingService
     {
         _db = db;
     }
-    
+
     public List<ForestillingDto> HentAlle()
     {
         var forestillinger = _db.Forestillinger
@@ -43,7 +43,7 @@ public class ForestillingService
 
         return resultat;
     }
-    
+
     public List<OpforelseDto> HentOpforelser(int forestillingId)
     {
         return _db.Opforelser
@@ -55,5 +55,18 @@ public class ForestillingService
                 Tidspunkt = o.Tidspunkt
             })
             .ToList();
+    }
+
+    public bool SaetSalg(int forestillingId, bool aaben)
+    {
+        var forestilling = _db.Forestillinger.FirstOrDefault(f => f.Id == forestillingId);
+        if (forestilling == null)
+        {
+            return false;
+        }
+
+        forestilling.SalgAabent = aaben;
+        _db.SaveChanges();
+        return true;
     }
 }

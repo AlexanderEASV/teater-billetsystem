@@ -84,3 +84,26 @@ Content-Type: application/json
 
 ### 15. Annuller den godkendte bestilling 2, skal give 400
 PUT {{base}}/api/bestillinger/2/annuller
+
+
+### 16. Luk salget for Hamlet, skal give 200
+PUT {{base}}/api/forestillinger/1/salg/false
+
+
+### 17. Hamlet skal være væk fra listen, kun Julekalender
+GET {{base}}/api/forestillinger
+
+
+### 18. Reservér plads på Hamlet, skal give 404 fordi salget er lukket
+POST {{base}}/api/bestillinger
+Content-Type: application/json
+
+{ "opforelseId": 1, "pladsId": 94 }
+
+
+### 19. Åbn salget igen, skal give 200
+PUT {{base}}/api/forestillinger/1/salg/true
+
+
+### 20. Forestilling der ikke findes, skal give 404
+PUT {{base}}/api/forestillinger/99/salg/false
