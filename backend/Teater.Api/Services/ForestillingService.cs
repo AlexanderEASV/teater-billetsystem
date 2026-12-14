@@ -1,6 +1,7 @@
 using Microsoft.EntityFrameworkCore;
 using Teater.Api.Data;
 using Teater.Api.Dtos;
+using Teater.Api.Entities;
 
 namespace Teater.Api.Services;
 
@@ -68,5 +69,28 @@ public class ForestillingService
         forestilling.SalgAabent = aaben;
         _db.SaveChanges();
         return true;
+    }
+
+    public int OpretForestilling(OpretForestillingDto dto)
+    {
+        var forestilling = new Forestilling
+        {
+            Titel = dto.Titel,
+            Beskrivelse = dto.Beskrivelse,
+            SalId = dto.SalId,
+            PrisA = dto.PrisA,
+            PrisB = dto.PrisB,
+            PrisC = dto.PrisC,
+            SalgAabent = false
+        };
+        _db.Forestillinger.Add(forestilling);
+
+        foreach (var tidspunkt in dto.Tidspunkter)
+        {
+            _db.Opforelser.Add(new Opforelse { Forestilling = forestilling, Tidspunkt = tidspunkt });
+        }
+
+        _db.SaveChanges();
+        return forestilling.Id;
     }
 }

@@ -4,14 +4,20 @@
 POST {{base}}/api/Bestillinger
 Content-Type: application/json
 
-{ "opforelseId": 1, "pladsId": 81 }
+{
+  "opforelseId": 1,
+  "pladsId": 81
+}
 
 
 ###    2. Sammme plads igen, skal give 409 Conflict
 POST {{base}}/api/Bestillinger
 Content-Type: application/json
 
-{ "opforelseId": 1, "pladsId": 81 }
+{
+  "opforelseId": 1,
+  "pladsId": 81
+}
 
 
 ###    3. Næste klik: tilføj R5 plads 10 (id 82) til bestilling 1
@@ -30,7 +36,10 @@ DELETE {{base}}/api/bestillinger/1/pladser/82
 POST {{base}}/api/bestillinger
 Content-Type: application/json
 
-{ "opforelseId": 1, "pladsId": 91 }
+{
+  "opforelseId": 1,
+  "pladsId": 91
+}
 
 
 
@@ -46,28 +55,45 @@ GET {{base}}/api/bestillinger/2
 PUT {{base}}/api/bestillinger/2/godkend
 Content-Type: application/json
 
-{ "navn": "Test Kunde", "telefon": "123", "boernePladsIder": [] }
+{
+  "navn": "Test Kunde",
+  "telefon": "123",
+  "boernePladsIder": []
+}
 
 
 ### 10. Godkend rigtigt, plads 92 er et barn
 PUT {{base}}/api/bestillinger/2/godkend
 Content-Type: application/json
 
-{ "navn": "Test Kunde", "telefon": "12345678", "boernePladsIder": [92] }
+{
+  "navn": "Test Kunde",
+  "telefon": "12345678",
+  "boernePladsIder": [
+    92
+  ]
+}
 
 
 ### 11. Gammel bestilling 1 (udløbet kl. 20.21), skal give 410
 PUT {{base}}/api/bestillinger/1/godkend
 Content-Type: application/json
 
-{ "navn": "Test Kunde", "telefon": "12345678", "boernePladsIder": [] }
+{
+  "navn": "Test Kunde",
+  "telefon": "12345678",
+  "boernePladsIder": []
+}
 
 
 ### 12. Ny reservation: R6 plads 3 (id 93) 
 POST {{base}}/api/bestillinger
 Content-Type: application/json
 
-{ "opforelseId": 1, "pladsId": 93 }
+{
+  "opforelseId": 1,
+  "pladsId": 93
+}
 
 
 ### 13. Annuller bestillingen fra test 12
@@ -78,7 +104,10 @@ PUT {{base}}/api/bestillinger/3/annuller
 POST {{base}}/api/bestillinger
 Content-Type: application/json
 
-{ "opforelseId": 1, "pladsId": 93 }
+{
+  "opforelseId": 1,
+  "pladsId": 93
+}
 
 
 
@@ -98,7 +127,10 @@ GET {{base}}/api/forestillinger
 POST {{base}}/api/bestillinger
 Content-Type: application/json
 
-{ "opforelseId": 1, "pladsId": 94 }
+{
+  "opforelseId": 1,
+  "pladsId": 94
+}
 
 
 ### 19. Åbn salget igen, skal give 200
@@ -123,28 +155,40 @@ Origin: http://fremmed-side.dk
 POST {{base}}/api/auth/login
 Content-Type: application/json
 
-{ "brugernavn":  "birthe", "password": "Teater2026!"}
+{
+  "brugernavn": "birthe",
+  "password": "Teater2026!"
+}
 
 
 ### 24. Forkert password, skal give 401
 POST {{base}}/api/auth/login
 Content-Type: application/json
 
-{ "brugernavn": "birthe", "password": "forkert" }
+{
+  "brugernavn": "birthe",
+  "password": "forkert"
+}
 
 
 ### 25. Brugernavn findes ikke, skal give 401 (samme svar som 24) 
 POST {{base}}/api/auth/login
 Content-Type: application/json
 
-{ "brugernavn": "hacker", "password": "Teater2026!" }
+{
+  "brugernavn": "hacker",
+  "password": "Teater2026!"
+}
 
 
 ### 26. Tomt brugernavn, skal give 400
 POST {{base}}/api/auth/login
 Content-Type: application/json
 
-{ "brugernavn": "", "password": "Teater2026!" }
+{
+  "brugernavn": "",
+  "password": "Teater2026!"
+}
 
 
 ### 27. Luk salget UDEN token, skal give 401
@@ -155,9 +199,14 @@ PUT {{base}}/api/forestillinger/1/salg/false
 POST {{base}}/api/auth/login
 Content-Type: application/json
 
-{ "brugernavn": "birthe", "password": "Teater2026!" }
+{
+  "brugernavn": "birthe",
+  "password": "Teater2026!"
+}
 
-> {% client.global.set("token", response.body.token); %}
+> {%
+    client.global.set("token", response.body.token);
+%}
 
 
 ### 29. Luk salget MED token, skal give 200
@@ -173,3 +222,76 @@ Authorization: Bearer {{token}}
 ### 31. Falsk token, skal give 401
 PUT {{base}}/api/forestillinger/1/salg/false
 Authorization: Bearer abc.def.ghi
+
+
+### 32 Opret forestilling Uden token, skal give 401 
+POST {{base}}/api/forestillinger
+Content-Type: application/json
+
+{
+  "titel": "Frøken Julie",
+  "beskrivelse": "Strindbergs klassiker",
+  "salId": 2,
+  "prisA": 320,
+  "prisB": 240,
+  "prisC": 150,
+  "tidspunkter": [
+    "2027-01-15T19:30:00",
+    "2027-01-16T19:30:00"
+  ]
+}
+
+
+### 33. Opret med ugyldige data, skal give 400 med flere fejl
+POST {{base}}/api/forestillinger
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titel": "",
+  "beskrivelse": "",
+  "salId": 5,
+  "prisA": 0,
+  "prisB": 240,
+  "prisC": 150,
+  "tidspunkter": []
+}
+
+### 34. Opret Julie, skal give 201 og et id
+POST {{base}}/api/forestillinger
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "titel": "Frøken Julie",
+  "beskrivelse": "Strindbergs klassiker",
+  "salId": 2,
+  "prisA": 320,
+  "prisB": 240,
+  "prisC": 150,
+  "tidspunkter": [
+    "2027-01-15T19:30:00",
+    "2027-01-16T19:30:00"
+  ]
+}
+
+> {%
+    client.global.set("nyId", response.body.id);
+%}
+
+
+### 35. Listen viser IKKE Frøken Julie endnu (salget er lukket) 
+GET {{base}}/api/forestillinger
+
+
+### 36. Åbn salget for Frøken Julie, skal give 200
+PUT {{base}}/api/forestillinger/{{nyId}}/salg/true
+Authorization: Bearer {{token}}
+
+
+### 37. Nu ER frøken Julie på listen
+GET {{base}}/api/forestillinger
+
+
+### 38. Frøken Julie har 2 opførelser 
+GET {{base}}/api/forestillinger/{{nyId}}/opforelser

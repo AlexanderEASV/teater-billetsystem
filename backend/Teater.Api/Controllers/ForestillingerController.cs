@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
 using Teater.Api.Services;
 using Microsoft.AspNetCore.Authorization;
+using Teater.Api.Dtos;
 
 namespace Teater.Api.Controllers;
+
 [ApiController]
 [Route("Api/forestillinger")]
 public class ForestillingerController : ControllerBase
@@ -39,5 +41,13 @@ public class ForestillingerController : ControllerBase
         }
 
         return Ok();
+    }
+
+    [HttpPost]
+    [Authorize(Roles = "Admin")]
+    public IActionResult OpretForestilling(OpretForestillingDto dto)
+    {
+        var id = _service.OpretForestilling(dto);
+        return Created($"/api/forestillinger/{id}", new { id });
     }
 }
