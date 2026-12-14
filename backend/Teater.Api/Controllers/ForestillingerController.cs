@@ -1,11 +1,10 @@
 using Microsoft.AspNetCore.Mvc;
-using Teater.Api.Services; 
+using Teater.Api.Services;
+using Microsoft.AspNetCore.Authorization;
 
 namespace Teater.Api.Controllers;
-
 [ApiController]
 [Route("Api/forestillinger")]
-
 public class ForestillingerController : ControllerBase
 {
     private readonly ForestillingService _service;
@@ -16,23 +15,29 @@ public class ForestillingerController : ControllerBase
     }
 
     [HttpGet]
-    public IActionResult HentAlle()    {
+    public IActionResult HentAlle()
+    {
         var forestillinger = _service.HentAlle();
         return Ok(forestillinger);
     }
-    [HttpGet("{id}/opforelser")]
-        public IActionResult HentOpforelser(int id)
-        {
-            var opforelser = _service.HentOpforelser(id);
-            return Ok(opforelser);
-        }
 
-    [HttpPut("{id}/salg/{aaben}")]    public IActionResult SaetSalg(int id, bool aaben)    {
+    [HttpGet("{id}/opforelser")]
+    public IActionResult HentOpforelser(int id)
+    {
+        var opforelser = _service.HentOpforelser(id);
+        return Ok(opforelser);
+    }
+
+    [HttpPut("{id}/salg/{aaben}")]
+    [Authorize(Roles = "Admin")]
+    public IActionResult SaetSalg(int id, bool aaben)
+    {
         var fundet = _service.SaetSalg(id, aaben);
         if (!fundet)
         {
             return NotFound();
         }
+
         return Ok();
     }
 }

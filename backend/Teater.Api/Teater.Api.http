@@ -117,3 +117,59 @@ Origin: http://localhost:4200
 ### 22. CORS: en fremmed hjemmeside får ikke lov
 GET {{base}}/api/forestillinger
 Origin: http://fremmed-side.dk
+
+
+### 23. Login med rigtigt password, skal give 200 og et token 
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "brugernavn":  "birthe", "password": "Teater2026!"}
+
+
+### 24. Forkert password, skal give 401
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "brugernavn": "birthe", "password": "forkert" }
+
+
+### 25. Brugernavn findes ikke, skal give 401 (samme svar som 24) 
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "brugernavn": "hacker", "password": "Teater2026!" }
+
+
+### 26. Tomt brugernavn, skal give 400
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "brugernavn": "", "password": "Teater2026!" }
+
+
+### 27. Luk salget UDEN token, skal give 401
+PUT {{base}}/api/forestillinger/1/salg/false
+
+
+### 28. 
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "brugernavn": "birthe", "password": "Teater2026!" }
+
+> {% client.global.set("token", response.body.token); %}
+
+
+### 29. Luk salget MED token, skal give 200
+PUT {{base}}/api/forestillinger/1/salg/false
+Authorization: Bearer {{token}}
+
+
+### 30. Åbn salget igen MED token skal give 200
+PUT {{base}}/api/forestillinger/1/salg/true
+Authorization: Bearer {{token}}
+
+
+### 31. Falsk token, skal give 401
+PUT {{base}}/api/forestillinger/1/salg/false
+Authorization: Bearer abc.def.ghi
