@@ -1,0 +1,29 @@
+<p class="trin">Trin 1 af 4: Vælg forestilling og dato</p>
+
+@if (fejl()) {
+  <p class="fejl">{{ fejl() }}</p>
+}
+
+<div class="liste">
+  @for (f of forestillinger(); track f.id) {
+    <div class="kort" [class.valgt]="valgt()?.id === f.id">
+      <h2>{{ f.titel }}</h2>
+      <p>{{ f.beskrivelse }}</p>
+      <p class="sal">{{ f.salNavn }}</p>
+      <button type="button" (click)="vaelgForestilling(f)">Vælg denne forestilling</button>
+
+      @if (valgt()?.id === f.id) {
+        <div class="datoer">
+          <p>Vælg dato:</p>
+          @for (o of opforelser(); track o.id) {
+            <button type="button" class="dato" (click)="vaelgDato(o)">
+              {{ o.tidspunkt | date: 'EEEE d. MMMM y, HH:mm' }}
+            </button>
+          }
+        </div>
+      }
+    </div>
+  } @empty {
+    <p>Der er ingen forestillinger til salg lige nu.</p>
+  }
+</div>

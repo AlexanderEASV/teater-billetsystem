@@ -1,0 +1,8 @@
+.trin { font-size: 1.2rem; font-weight: bold; }
+.fejl { color: #b00020; font-size: 1.2rem; }
+.liste { display: grid; gap: 1rem; }
+.kort { border: 2px solid #ccc; border-radius: 8px; padding: 1rem; }
+.kort.valgt { border-color: #8b0000; }
+.sal { font-style: italic; }
+button { font-size: 1.2rem; padding: 0.75rem 1.25rem; margin: 0.25rem; cursor: pointer; }
+.dato { display: block; }
