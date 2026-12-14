@@ -1,0 +1,68 @@
+@if (besked()) {
+  <p class="besked" role="alert">{{ besked() }}</p>
+  <a routerLink="/">Til forsiden</a>
+}
+
+@if (!godkendt()) {
+  @if (bestilling(); as b) {
+    <p class="trin">Trin 3 af 4: Se og godkend</p>
+    <p class="tid">Tid tilbage: <strong>{{ nedtaelling() }}</strong></p>
+
+    <h2>{{ b.forestillingTitel }}</h2>
+    <p>{{ b.tidspunkt | date: 'EEEE d. MMMM y, HH:mm' }}</p>
+
+    <table class="pladser">
+      <tr><th>Plads</th><th>Kategori</th><th>Pris</th><th>Barn (C-pris)</th></tr>
+      @for (p of b.pladser; track p.id) {
+        <tr>
+          <td>{{ p.omraade }}, række {{ p.raekke }}, plads {{ p.nummer }}</td>
+          <td>{{ p.kategori }}</td>
+          <td>{{ p.pris }} kr.</td>
+          <td>
+            <input type="checkbox" [id]="'barn' + p.id" (change)="saetBarn(p.id, $any($event.target).checked)">
+            <label [for]="'barn' + p.id">Barn</label>
+          </td>
+        </tr>
+      }
+    </table>
+    <p>Pris for voksne: <strong>{{ b.totalPris }} kr.</strong> Børnepladser bliver billigere, når du godkender.</p>
+
+    <form #formular="ngForm" (ngSubmit)="godkend(formular.valid ?? false)">
+      <label for="navn">Navn</label>
+      <input id="navn" name="navn" [(ngModel)]="navn" required #navnFelt="ngModel">
+      @if (navnFelt.invalid && navnFelt.touched) {
+        <p class="fejl">Skriv dit navn.</p>
+      }
+
+      <label for="telefon">Telefon (8 cifre)</label>
+      <input id="telefon" name="telefon" [(ngModel)]="telefon" required pattern="[0-9]{8}" inputmode="numeric" #telefonFelt="ngModel">
+      @if (telefonFelt.invalid && telefonFelt.touched) {
+        <p class="fejl">Telefonnummeret skal være 8 cifre.</p>
+      }
+
+      <p>Betaling sker ved afhentning i billetlugen.</p>
+      <div>
+        <button type="button" class="annuller" (click)="annuller()">Annullér</button>
+        <button type="submit" class="godkend">Godkend bestilling</button>
+      </div>
+    </form>
+  }
+}
+
+@if (godkendt()) {
+  @if (bestilling(); as b) {
+    <p class="trin">Trin 4 af 4: Bekræftelse</p>
+    <div class="bekraeftelse">
+      <h2>Tak for din bestilling!</h2>
+      <p>Dit bestillingsnummer er:</p>
+      <p class="nummer">{{ b.bestillingsnummer }}</p>
+      <p>{{ b.forestillingTitel }}, {{ b.tidspunkt | date: 'EEEE d. MMMM y, HH:mm' }}</p>
+      @for (p of b.pladser; track p.id) {
+        <p>{{ p.omraade }}, række {{ p.raekke }}, plads {{ p.nummer }} – {{ p.pris }} kr.</p>
+      }
+      <p>I alt: <strong>{{ b.totalPris }} kr.</strong></p>
+      <p>Betales ved afhentning i billetlugen. Husk dit bestillingsnummer.</p>
+      <a routerLink="/">Til forsiden</a>
+    </div>
+  }
+}

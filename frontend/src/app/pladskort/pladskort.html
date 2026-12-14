@@ -1,0 +1,55 @@
+<p class="trin">Trin 2 af 4: Vælg pladser</p>
+<p class="hjaelp">Klik på de pladser, du vil have. Du har 10 minutter fra første klik til at godkende bestillingen. Klik på en valgt plads igen for at fortryde den.</p>
+
+@if (besked()) {
+  <p class="besked" role="alert">{{ besked() }}</p>
+}
+
+<div class="forklaring">
+  @for (k of kategorier(); track k) {
+    <span><span class="plads kat-{{ k }}">{{ k }}</span> Kategori {{ k }}: {{ prisFor(k) }} kr.</span>
+  }
+  <span><span class="plads optaget">×</span> Solgt</span>
+  <span><span class="plads valgt">✓</span> Din plads</span>
+</div>
+
+<p class="scene">SCENE</p>
+
+@for (omraade of omraader(); track omraade) {
+  <h2>{{ omraade }}</h2>
+  <table class="sal">
+    @for (raekke of raekker(omraade); track raekke) {
+      <tr>
+        <th>Række {{ raekke }}</th>
+        @for (p of pladserI(omraade, raekke); track p.id) {
+          <td>
+            <button
+              type="button"
+              class="plads kat-{{ p.kategori }}"
+              [class.optaget]="p.optaget && !erValgt(p)"
+              [class.valgt]="erValgt(p)"
+              [disabled]="p.optaget && !erValgt(p)"
+              [attr.aria-label]="omraade + ', række ' + raekke + ', plads ' + p.nummer + ', kategori ' + p.kategori + ', ' + p.pris + ' kroner'"
+              (click)="klik(p)">
+              {{ erValgt(p) ? '✓' : (p.optaget ? '×' : p.kategori) }}
+            </button>
+            <span class="nr">{{ p.nummer }}</span>
+          </td>
+        }
+      </tr>
+    }
+  </table>
+}
+
+@if (valgte().length > 0) {
+  <div class="bundbjaelke">
+    <p class="tid">Tid tilbage: <strong>{{ nedtaelling() }}</strong></p>
+    <p>Dine pladser:</p>
+    @for (v of valgte(); track v.id) {
+      <p class="valgt-tekst">{{ v.omraade }}, række {{ v.raekke }}, plads {{ v.nummer }} – {{ v.pris }} kr.</p>
+    }
+    <p>Samlet pris: <strong>{{ samletPris() }} kr.</strong></p>
+    <button type="button" class="annuller" (click)="annuller()">Annullér</button>
+    <button type="button" class="fortsaet" (click)="fortsaet()">Fortsæt</button>
+  </div>
+}

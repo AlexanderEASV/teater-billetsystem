@@ -1,0 +1,20 @@
+.trin { font-size: 1.2rem; font-weight: bold; }
+.hjaelp { font-size: 1.1rem; }
+.besked { background: #fff3cd; border: 2px solid #b58900; padding: 0.75rem; font-size: 1.1rem; }
+.forklaring { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; margin: 1rem 0; font-size: 1.1rem; }
+.scene { text-align: center; background: #333; color: #fff; padding: 0.5rem; letter-spacing: 0.3rem; }
+.sal { border-collapse: collapse; margin-bottom: 1.5rem; }
+.sal th { text-align: right; padding-right: 0.5rem; white-space: nowrap; }
+.sal td { text-align: center; padding: 2px; }
+.nr { display: block; font-size: 0.7rem; color: #555; }
+.plads { display: inline-block; width: 2rem; height: 2rem; border: 2px solid #333; border-radius: 4px; font-weight: bold; font-size: 1rem; line-height: 1.7rem; text-align: center; padding: 0; cursor: pointer; }
+.kat-A { background: #e53935; color: #fff; }
+.kat-B { background: #fdd835; color: #000; }
+.kat-C { background: #43a047; color: #fff; }
+.optaget { background: #9e9e9e; color: #fff; cursor: not-allowed; }
+.valgt { background: #1565c0; color: #fff; outline: 3px solid #000; }
+.bundbjaelke { position: sticky; bottom: 0; background: #fff; border-top: 3px solid #8b0000; padding: 1rem; font-size: 1.1rem; }
+.bundbjaelke p { margin: 0.25rem 0; }
+.bundbjaelke button { font-size: 1.2rem; padding: 0.75rem 1.5rem; margin: 0.5rem 1rem 0 0; cursor: pointer; }
+.fortsaet { background: #8b0000; color: #fff; border: none; }
+.tid { font-size: 1.3rem; }
