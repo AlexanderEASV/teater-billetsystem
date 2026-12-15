@@ -44,3 +44,24 @@ export interface GodkendData {
   telefon: string;
   boernePladsIder: number[];
 }
+
+export interface LoginSvar {
+  token: string;
+}
+
+export interface AdminForestilling {
+  id: number;
+  titel: string;
+  salNavn: string;
+  salgAabent: boolean;
+}
+
+export interface OpretForestillingData {
+  titel: string;
+  beskrivelse: string;
+  salId: number;
+  prisA: number;
+  prisB: number;
+  prisC: number;
+  tidspunkter: string[];
+}

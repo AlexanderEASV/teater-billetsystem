@@ -1,0 +1,3 @@
+.top { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #8b0000; margin-bottom: 1rem; }
+.top h1 a { color: inherit; text-decoration: none; }
+.medarbejder { font-size: 1.1rem; }

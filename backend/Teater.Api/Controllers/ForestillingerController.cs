@@ -50,4 +50,11 @@ public class ForestillingerController : ControllerBase
         var id = _service.OpretForestilling(dto);
         return Created($"/api/forestillinger/{id}", new { id });
     }
+
+    [HttpGet("alle")]
+    [Authorize(Roles = "Admin")]
+    public IActionResult HentAlleTilAdmin()
+    {
+        return Ok(_service.HentAlleTilAdmin());
+    }
 }

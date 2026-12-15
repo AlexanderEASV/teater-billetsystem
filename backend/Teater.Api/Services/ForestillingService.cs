@@ -93,4 +93,18 @@ public class ForestillingService
         _db.SaveChanges();
         return forestilling.Id;
     }
+
+    public List<AdminForestillingDto> HentAlleTilAdmin()
+    {
+        return _db.Forestillinger
+            .OrderBy(f => f.Titel)
+            .Select(f => new AdminForestillingDto
+            {
+                Id = f.Id,
+                Titel = f.Titel,
+                SalNavn = f.Sal!.Navn,
+                SalgAabent = f.SalgAabent
+            })
+            .ToList();
+    }
 }

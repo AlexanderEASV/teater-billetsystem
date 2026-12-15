@@ -1,0 +1,17 @@
+<p class="trin">Log ind for medarbejdere</p>
+
+@if (besked()) {
+  <p class="besked" role="alert">{{ besked() }}</p>
+}
+
+<form #formular="ngForm" (ngSubmit)="login(formular.valid ?? false)">
+  <label for="brugernavn">Brugernavn</label>
+  <input id="brugernavn" name="brugernavn" [(ngModel)]="brugernavn" required autocomplete="username">
+
+  <label for="password">Adgangskode</label>
+  <input id="password" name="password" type="password" [(ngModel)]="password" required autocomplete="current-password">
+
+  <div>
+    <button type="submit">Log ind</button>
+  </div>
+</form>

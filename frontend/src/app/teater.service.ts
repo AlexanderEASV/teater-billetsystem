@@ -1,7 +1,10 @@
 import { Injectable, inject } from '@angular/core';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
-import { Bestilling, Forestilling, GodkendData, Opforelse, Plads, ReservationSvar } from './modeller';
+import {
+  AdminForestilling, Bestilling, Forestilling, GodkendData,
+  Opforelse, OpretForestillingData, Plads, ReservationSvar
+} from './modeller';
 
 @Injectable({ providedIn: 'root' })
 export class TeaterService {
@@ -42,5 +45,17 @@ export class TeaterService {
 
   godkend(bestillingId: number, data: GodkendData): Observable<Bestilling> {
     return this.http.put<Bestilling>(`${this.api}/bestillinger/${bestillingId}/godkend`, data);
+  }
+
+  hentAlleTilAdmin(): Observable<AdminForestilling[]> {
+    return this.http.get<AdminForestilling[]>(`${this.api}/forestillinger/alle`);
+  }
+
+  saetSalg(forestillingId: number, aaben: boolean): Observable<void> {
+    return this.http.put<void>(`${this.api}/forestillinger/${forestillingId}/salg/${aaben}`, {});
+  }
+
+  opretForestilling(data: OpretForestillingData): Observable<{ id: number }> {
+    return this.http.post<{ id: number }>(`${this.api}/forestillinger`, data);
   }
 }

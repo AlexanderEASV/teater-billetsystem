@@ -1,0 +1,64 @@
+<div class="top-linje">
+  <p class="trin">Administration</p>
+  <button type="button" class="logud" (click)="logUd()">Log ud</button>
+</div>
+
+@if (besked()) {
+  <p class="besked" role="alert">{{ besked() }}</p>
+}
+
+<h2>Forestillinger</h2>
+<table class="liste">
+  <tr><th>Titel</th><th>Sal</th><th>Salg</th><th></th></tr>
+  @for (f of forestillinger(); track f.id) {
+    <tr>
+      <td>{{ f.titel }}</td>
+      <td>{{ f.salNavn }}</td>
+      <td>{{ f.salgAabent ? 'Åbent' : 'Lukket' }}</td>
+      <td>
+        <button type="button" (click)="skiftSalg(f)">{{ f.salgAabent ? 'Luk salg' : 'Åbn salg' }}</button>
+      </td>
+    </tr>
+  }
+</table>
+
+<h2>Opret ny forestilling</h2>
+<form #formular="ngForm" (ngSubmit)="opret(formular.valid ?? false)">
+  <label for="titel">Titel</label>
+  <input id="titel" name="titel" [(ngModel)]="titel" required>
+
+  <label for="beskrivelse">Beskrivelse</label>
+  <textarea id="beskrivelse" name="beskrivelse" [(ngModel)]="beskrivelse" rows="3"></textarea>
+
+  <label for="sal">Sal</label>
+  <select id="sal" name="salId" [(ngModel)]="salId">
+    <option [ngValue]="1">Store Sal</option>
+    <option [ngValue]="2">Lille Sal</option>
+  </select>
+
+  <label for="prisA">Pris kategori A (kr.)</label>
+  <input id="prisA" name="prisA" type="number" [(ngModel)]="prisA" required min="1" max="10000">
+
+  <label for="prisB">Pris kategori B (kr.)</label>
+  <input id="prisB" name="prisB" type="number" [(ngModel)]="prisB" required min="1" max="10000">
+
+  <label for="prisC">Pris kategori C (kr.)</label>
+  <input id="prisC" name="prisC" type="number" [(ngModel)]="prisC" required min="1" max="10000">
+
+  <label for="dato">Dato og tidspunkt</label>
+  <div>
+    <input id="dato" name="nyDato" type="datetime-local" [(ngModel)]="nyDato">
+    <button type="button" (click)="tilfoejDato()">Tilføj dato</button>
+  </div>
+
+  @for (d of datoer; track d) {
+    <p class="dato-linje">
+      {{ d | date: 'EEEE d. MMMM y, HH:mm' }}
+      <button type="button" (click)="fjernDato(d)">Fjern</button>
+    </p>
+  }
+
+  <div>
+    <button type="submit" class="opret">Opret forestilling</button>
+  </div>
+</form>
