@@ -138,6 +138,10 @@ export class Pladskort implements OnInit, OnDestroy {
     return `${minutter}:${sekunder.toString().padStart(2, '0')}`;
   }
 
+  haster(): boolean {
+    return this.sekunder() < 120;
+  }
+
   annuller() {
     const id = this.bestillingId();
     if (id !== null) {

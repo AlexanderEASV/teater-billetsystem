@@ -99,4 +99,8 @@ export class Godkend implements OnInit, OnDestroy {
   annuller() {
     this.service.annuller(this.bestillingId).subscribe(() => this.router.navigate(['/']));
   }
+
+  udskriv() {
+    window.print();
+  }
 }

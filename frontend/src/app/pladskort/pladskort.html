@@ -42,8 +42,11 @@
 }
 
 @if (valgte().length > 0) {
-  <div class="bundbjaelke">
+  <div class="bundbjaelke" [class.haster]="haster()">
     <p class="tid">Tid tilbage: <strong>{{ nedtaelling() }}</strong></p>
+    @if (haster()) {
+      <p class="advarsel">Skynd dig! Der er under 2 minutter tilbage.</p>
+    }
     <p>Dine pladser:</p>
     @for (v of valgte(); track v.id) {
       <p class="valgt-tekst">{{ v.omraade }}, række {{ v.raekke }}, plads {{ v.nummer }} – {{ v.pris }} kr.</p>
