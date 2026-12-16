@@ -3,4 +3,5 @@
 bin/
 obj/
 node_modules/
-.angular/docs/*.docx
+.angular/
+docs/*.docx
